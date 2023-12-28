@@ -2,3 +2,8 @@
 
 
 ## [[Business Model]]
+
+
+## [[Principles]]
+Development and coding principles.
+
