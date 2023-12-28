@@ -1,1 +1,1 @@
-Architecture will be described here. [[Test]]
+Architecture will be described here.
