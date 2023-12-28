@@ -1,4 +1,4 @@
-## Architektur-Modell
+# Architektur-Modell
 
 [[Architecture-Model]]
 
