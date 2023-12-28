@@ -1,1 +1,1 @@
-The application is divided into three components, [[database]], [[backend]], [[frontend]].
+The application is divided into three components, [[DB]], [[backend]], [[frontend]].
