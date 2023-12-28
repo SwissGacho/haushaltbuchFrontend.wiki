@@ -1,1 +1,0 @@
-Architektur wird hier beschrieben.
