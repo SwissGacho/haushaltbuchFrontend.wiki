@@ -1,4 +1,6 @@
-## [Architektur-Modell]
+## Architektur-Modell
+
+[Architektur-Modell]
 
 ## Business-Modell
 * BusinessObject
