@@ -1,4 +1,4 @@
-## [[Architecture-Model]]
+## [[Architecture Model]]
 
 
-## [[Business-Model]]
+## [[Business Model]]
