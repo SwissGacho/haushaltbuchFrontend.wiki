@@ -1,3 +1,0 @@
-[[Business Model]]
-
-[[Architecture Model]]
