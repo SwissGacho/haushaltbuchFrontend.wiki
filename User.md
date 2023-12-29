@@ -1,0 +1,1 @@
+User objects describe a specific application user.
