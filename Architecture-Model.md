@@ -25,3 +25,16 @@ It administers user sessions and authenticates users. It also executes any schem
 ## Frontend
 
 The frontend is an Angular single page application, for the moment served by the backend server. It connects to the backend via WebSocket.
+
+
+# Security and Authentication
+
+## Login Mechanism
+
+1. When the Frontend is launched, it automatically creates and maintains a WebSocket connection to a backend instance. In this state, the backend will only process login requests with credentials.
+2. The frontend presents the user with a form, where they can enter their credentials (just username for now). The contents of the form are sent via the WebSocket connection as a login request.
+3. When receiving a login request, the backend verifies it (for now always accept and create user if it doesn't exist). A login request is only accepted if it's the first message on a given connection.
+4. If verification is successful, the backend creates a token with a configurable lifetime, stores it and sends it to the frontend via the websocket.
+5. All further/other messages from the frontend must include a valid token.
+6. If an invalid token is used, or a request that requires a token and it isn't provided, an error message is sent by backend and the connection is closed.
+6. When a token is successullfy used by the frontend, its lifetime is extended in the backend.
