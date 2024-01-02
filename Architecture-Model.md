@@ -24,7 +24,7 @@ It administers user sessions and authenticates users. It also executes any schem
 
 ## Frontend
 
-The frontend is an Angular single page application, for the moment served by the backend server. It connects to the backend via WebSocket.
+The frontend is an Angular single page application, for the moment served by the backend server. It connects to the backend via WebSocket using JSON formatted [[messages]].
 
 
 # Security and Authentication
