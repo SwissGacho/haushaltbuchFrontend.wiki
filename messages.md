@@ -1,0 +1,1 @@
+Messages exchanged between frontend and backend are formatted in JSON.
