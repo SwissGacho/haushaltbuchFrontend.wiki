@@ -31,12 +31,16 @@ The frontend is an Angular single page application, for the moment served by the
 
 ## Login Mechanism
 
-1. When the Frontend is launched, it automatically creates and maintains a WebSocket connection to a backend instance. In this state, the backend will only process login requests with credentials.
-1. After establishing the connection the backend creates a session token with a configurable lifetime, stores it and sends it to the frontend via the websocket.
-1. All further/other messages from the frontend must include a valid token.
-2. The frontend presents the user with a form, where they can enter their credentials (just username for now). The contents of the form are sent via the WebSocket connection as a login request.
-3. When receiving a login request, the backend verifies it (for now always accept and create user if it doesn't exist). A login request is only accepted if it's the first message on a given connection.
-4. If verification is successful, the backend marks the session token as verified.
-5. All further/other messages from the frontend must include the verified token.
-6. If an invalid token is used, or a request that requires a token and it isn't provided, an error message is sent by backend, the session token is invalidated and the connection is closed.
-6. When a token is successullfy used by the frontend, its lifetime is extended in the backend.
+1. 1. When the Frontend is launched, it automatically creates and maintains a WebSocket connection to a backend instance. In this state, the backend will only process login requests with credentials.
+   1. Frontend components may create more connections in the context of an active session. In this case they use the session token of the primary login in the login message.
+1. After establishing the connection the backend creates a connection token with a configurable lifetime, stores it and sends it to the frontend via the websocket in a hello message.
+1. All further/other messages from the frontend must include a valid connection token.
+1. 1. If this is the first connection of a session, this is a primary login. The frontend presents the user with a form, where they can enter their credentials (just username for now). The contents of the form are sent via the WebSocket connection as a login request.
+   1. If the frontend possesses a valid session token, it creates a login request with this token.
+   1. If the frontend tries to reestablish an aborted connection, it my use the connection token of the aborted connection.
+1. When receiving a login request, the backend verifies it (for now always accept and create user if it doesn't exist). A login request is only accepted if it's the first message on a given connection.
+1. If this is a primary login the backend creates a new session token with configurable lifetime, stores it and sends it to the frontend in a welcome message.
+1. If verification is successful, the backend marks the session token as verified.
+1. All further/other messages from the frontend must include the verified token.
+1. If an invalid token is used, or a request that requires a token and it isn't provided, an error message is sent by backend, the session token is invalidated and the connection is closed.
+1. When a token is successullfy used by the frontend, its lifetime is extended in the backend.
