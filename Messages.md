@@ -4,7 +4,7 @@ Attribute | Description
 "type" | Type (purpose) of the message (See deswcriptions below)
 "token" | Connection token associated with current WebSocket connection
 
-# Hello Message
+## Hello Message
 
 After establishing a WebSocket connection the server sends a message providing the token to be used for this session.
 Attribute |  Example | Description
@@ -13,7 +13,7 @@ Attribute |  Example | Description
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | This token should be used in all following messages in both directions
 
 
-# Login Message
+## Login Message
 
 This must be the first message of the client providing login credentials or a valid token from a previous connection. The "prev_token" becomes invalid.
 Attribute | Optional |  Example | Description
@@ -24,7 +24,7 @@ Attribute | Optional |  Example | Description
 "ses_token" | Yes | "7898ihoefb78t6987fhzveoiezt" | Valid session token
 "prev_token" | Yes | "bg6t67vbiuouzr678bou" | Valid token from a previous connection
 
-# Welcome Message
+## Welcome Message
 
 The server sends this message as a response for the login message if the login is accepted. 
 Attribute |  Example | Description
@@ -33,7 +33,7 @@ Attribute |  Example | Description
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | 
 "ses_token" | "7898ihoefb78t6987fhzveoiezt" | Session token
 
-# Bye Message
+## Bye Message
 
 If the login request is not accepted for any reason, the server sends this message.
 Attribute |  Example | Description
