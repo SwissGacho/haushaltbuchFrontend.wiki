@@ -3,6 +3,7 @@ Attribute | Description
 --- | ---
 "type" | Type (purpose) of the message (See deswcriptions below)
 "token" | Connection token associated with current WebSocket connection
+"status" | Optional status code. This attribute is set only when the sender is in a status that needs some action by the receiver.
 
 ## Hello Message
 
@@ -11,6 +12,7 @@ Attribute |  Example | Description
 --- | --- | ---
 "type" | "Hello" | 
 "token" | "8wehrg3w4uzse97rrhgf5hz8aewehf98" | This token should be used in all following messages in both directions
+"status" | "No DB" | Optional status set to "No DB" if the backend has no access to a DB and the frontend is required to provide the DB configuration.
 
 
 ## Login Message
