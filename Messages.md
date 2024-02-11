@@ -25,6 +25,7 @@ Attribute | Optional |  Example | Description
 "user" | Yes | "mike" | Username, mandatory if no session or previous token provided
 "ses_token" | Yes | "7898ihoefb78t6987fhzveoiezt" | Valid session token
 "prev_token" | Yes | "bg6t67vbiuouzr678bou" | Valid token from a previous connection
+"is_primary" | Yes | true | Whether this connection should be the primary connection. If the backend already knows a primary connection, the new connection replaces the old
 
 ## Welcome Message
 
