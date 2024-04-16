@@ -1,10 +1,1 @@
-## [[Architecture Model]]
-
-
-## [[Business Model]]
-
-
-## [[Principles]]
-Development and coding principles.
-
-## [[Dependencies]]
+# The Wiki moved to https://github.com/SwissGacho/Docs/wiki

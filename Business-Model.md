@@ -1,3 +1,0 @@
-# BusinessObjects
-## [[Account]]
-## [[User]]
